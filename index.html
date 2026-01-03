@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Easwari Engineering College</title>
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+html{scroll-behavior:smooth}
+
+/* ===== COLOR PALETTE ===== */
+:root{
+  --blue:#001e3c;
+  --blue-light:#0a3d6d;
+  --red:#c62828;
+  --yellow:#ffc107;
+  --yellow-light:#ffecb3;
+  --green:#2e7d32;
+  --green-light:#e8f5e9;
+  --light:#f8f9fa;
+  --gray:#f5f7fa;
+  --dark:#212529;
+}
+
+/* ===== RESET ===== */
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:'Segoe UI', 'Roboto', Arial, sans-serif;
+  background:#fff;
+  color:#333;
+  line-height:1.6;
+}
+
+/* ===== TOP BAR ===== */
+.top-bar{
+  background:linear-gradient(135deg, var(--blue) 0%, var(--blue-light) 100%);
+  color:#fff;
+  padding:10px 20px;
+  font-size:14px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.top-bar-right{
+  display:flex;
+  gap:15px;
+  align-items:center;
+}
+.top-bar-right a{
+  color:var(--yellow);
+  text-decoration:none;
+  transition:color 0.3s;
+}
+.top-bar-right a:hover{color:#fff}
+
+/* ===== HEADER ===== */
+header{
+  display:flex;
+  align-items:center;
+  gap:20px;
+  padding:20px 30px;
+  background:#fff;
+  box-shadow:0 2px 10px rgba(0,0,0,0.05);
+}
+header img{
+  width:80px;
+  height:80px;
+  object-fit:contain;
+}
+.header-text h1{
+  color:var(--blue);
+  font-size:28px;
+  margin-bottom:5px;
+}
+.header-text p{
+  color:var(--green);
+  font-size:16px;
+  font-weight:500;
+}
+header{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:20px;
+padding:20px 30px;
+background:#fff;
+box-shadows:0 2px 10px rgba(0,0,0,0.05);
+}
+.header-left{
+display:flex;
+align-items:center;
+gap:20px;
+}
+.header-enquire-btn{
+background:var(--yellow);
+color:var(--white);
+padding:12px 30px;
+border-radius:30px;
+font-weight:700;
+text-decoration:none;
+font-size:15px;
+transition:all 0.3s ease;
+box-shadow:0 4px 12px rgba(0,0,0,0.2);
+white-space:nowrap;
+}
+.header-enquire-btn:hover{
+background:#fff;
+transform:translateY(-2px);
+box-shadow:0 6px 18px rgba(0,0,0,0.3);
+}
+
+/* ===== NAVIGATION ===== */
+nav{
+  background:var(--blue);
+  display:flex;
+  align-items:center;
+  padding:0 20px;
+  position:sticky;
+  top:0;
+  z-index:1000;
+  box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+.nav-left{
+  background:var(--yellow);
+  color:var(--blue);
+  font-weight:bold;
+  padding:10px 15px;
+  margin-right:20px;
+  border-radius:4px;
+  font-size:14px;
+}
+.nav-marquee{
+  flex:1;
+  color:#fff;
+  padding:0 10px;
+}
+.nav-right{
+  list-style:none;
+  display:flex;
+}
+.nav-right li{
+  position:relative;
+}
+.nav-right a{
+  display:block;
+  padding:18px 20px;
+  color:#fff;
+  text-decoration:none;
+  font-weight:600;
+  transition:all 0.3s;
+  font-size:15px;
+}
+.nav-right a i{margin-right:8px}
+.nav-right li:hover{background:var(--blue-light)}
+.nav-right li:hover > a{color:var(--yellow)}
+
+/* ===== DROPDOWN MENU ===== */
+.dropdown{
+  display:none;
+  position:absolute;
+  top:100%;
+  left:0;
+  background:#fff;
+  min-width:220px;
+  box-shadow:0 8px 20px rgba(0,0,0,0.15);
+  border-top:3px solid var(--yellow);
+  z-index:9999;
+  border-radius:0 0 5px 5px;
+  overflow:hidden;
+}
+.dropdown li{list-style:none}
+.dropdown a{
+  display:block;
+  padding:12px 15px;
+  color:#444;
+  text-decoration:none;
+  border-bottom:1px solid #eee;
+  font-weight:500;
+  transition:all 0.2s;
+}
+.dropdown a:hover{
+  background:var(--light);
+  color:var(--blue);
+  padding-left:20px;
+}
+.nav-right li:hover .dropdown{display:block}
+
+/* ===== VIDEO SECTION ===== */
+.video-section{
+  position:relative;
+  height:500px;
+  overflow:hidden;
+}
+.video-section video{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.video-overlay{
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,30,60,0.5);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  color:#fff;
+  text-align:center;
+  padding:20px;
+}
+.video-overlay h2{
+  font-size:42px;
+  margin-bottom:15px;
+  text-shadow:2px 2px 5px rgba(0,0,0,0.5);
+}
+.video-overlay p{
+  font-size:18px;
+  max-width:800px;
+  margin-bottom:25px;
+}
+.apply-btn{
+  background:var(--yellow);
+  color:var(--blue);
+  padding:12px 35px;
+  text-decoration:none;
+  font-weight:bold;
+  border-radius:30px;
+  font-size:18px;
+  transition:all 0.3s;
+  box-shadow:0 4px 12px rgba(0,0,0,0.2);
+}
+.apply-btn:hover{
+  background:#fff;
+  transform:translateY(-3px);
+  box-shadow:0 6px 15px rgba(0,0,0,0.3);
+}
+
+/* ===== HERO MARQUEE ===== */
+.hero-marquee{
+  background:linear-gradient(90deg, var(--red) 0%, #e53935 100%);
+  color:#fff;
+  padding:12px;
+  font-weight:bold;
+  font-size:16px;
+}
+
+/* ===== SLIDER ===== */
+.slider{
+  width:90%;
+  max-width:1200px;
+  margin:40px auto;
+  height:380px;
+  position:relative;
+  overflow:hidden;
+  border-radius:10px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.1);
+}
+.slider img{
+  position:absolute;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  opacity:0;
+  animation:slide 20s infinite;
+}
+.slider img:nth-child(1){animation-delay:0s}
+.slider img:nth-child(2){animation-delay:5s}
+.slider img:nth-child(3){animation-delay:10s}
+.slider img:nth-child(4){animation-delay:15s}
+
+@keyframes slide{
+  0%{opacity:0;transform:scale(1.05)}
+  10%{opacity:1;transform:scale(1)}
+  30%{opacity:1}
+  40%{opacity:0}
+  100%{opacity:0}
+}
+
+/* ===== SECTIONS ===== */
+section{
+  padding:60px 40px;
+}
+.section-title{
+  text-align:center;
+  margin-bottom:40px;
+}
+.section-title h2{
+  color:var(--blue);
+  font-size:32px;
+  display:inline-block;
+  padding-bottom:10px;
+  position:relative;
+}
+.section-title h2:after{
+  content:'';
+  position:absolute;
+  bottom:0;
+  left:50%;
+  transform:translateX(-50%);
+  width:80px;
+  height:3px;
+  background:var(--yellow);
+}
+
+/* ===== ABOUT ===== */
+#about{
+  background:var(--gray);
+}
+.about-content{
+  max-width:900px;
+  margin:0 auto;
+  background:#fff;
+  padding:30px;
+  border-radius:8px;
+  box-shadow:0 5px 15px rgba(0,0,0,0.05);
+}
+.about-content p{
+  font-size:17px;
+  line-height:1.8;
+  margin-bottom:15px;
+}
+
+/* ===== DEPARTMENTS ===== */
+#departments{
+  background:var(--light);
+}
+.card-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));
+  gap:25px;
+  margin-top:20px;
+}
+.card{
+  background:#fff;
+  padding:20px;
+  border-radius:8px;
+  box-shadow:0 5px 15px rgba(0,0,0,0.08);
+  transition:all 0.3s;
+  border-top:5px solid var(--green);
+  height:100%;
+  display:flex;
+  flex-direction:column;
+}
+.card:hover{
+  transform:translateY(-8px);
+  box-shadow:0 15px 30px rgba(0,0,0,0.1);
+}
+.card h3{
+  color:var(--blue);
+  margin-bottom:10px;
+  font-size:20px;
+  min-height:60px;
+}
+.card p{
+  color:#555;
+  margin-bottom:15px;
+  font-size:15px;
+  line-height:1.6;
+  flex-grow:1;
+}
+.know-more-btn{
+  background:var(--blue);
+  color:#fff;
+  border:none;
+  padding:10px 20px;
+  border-radius:4px;
+  cursor:pointer;
+  font-weight:600;
+  font-size:14px;
+  transition:all 0.3s;
+  margin-top:15px;
+  width:100%;
+}
+.know-more-btn:hover{
+  background:var(--blue-light);
+}
+.know-more-btn.hidden{
+  display:none;
+}
+.card-details{
+  display:none;
+  margin-top:15px;
+  padding-top:15px;
+  border-top:1px dashed #ddd;
+  font-size:14px;
+  line-height:1.6;
+  color:#666;
+}
+.card-details.show{
+  display:block;
+}
+
+/* ===== EVENTS ===== */
+#events{
+  background:var(--gray);
+}
+.event-card{
+  display:flex;
+  flex-direction:column;
+  height:100%;
+}
+.event-img{
+  width:100%;
+  height:160px;
+  object-fit:cover;
+  border-radius:8px 8px 0 0;
+  margin:-20px -20px 15px -20px;
+}
+.event-details{
+  flex-grow:1;
+  display:flex;
+  flex-direction:column;
+}
+.event-details h3{
+  color:var(--blue);
+  margin-bottom:10px;
+  font-size:18px;
+  min-height:55px;
+}
+.event-details p{
+  flex-grow:1;
+  margin-bottom:15px;
+  font-size:14px;
+  line-height:1.6;
+  color:#555;
+}
+
+/* ===== GALLERY - 4 COLUMNS x 2 ROWS ===== */
+#gallery{
+  background:var(--light);
+}
+.gallery-grid{
+  display:grid;
+  grid-template-columns:repeat(4, 1fr);
+  gap:20px;
+  margin-top:30px;
+}
+.gallery{
+  background:#fff;
+  border-radius:8px;
+  overflow:hidden;
+  box-shadow:0 5px 15px rgba(0,0,0,0.08);
+  transition:all 0.3s;
+}
+.gallery:hover{
+  transform:translateY(-8px);
+  box-shadow:0 12px 25px rgba(0,0,0,0.15);
+}
+.gallery-img{
+  width:100%;
+  height:180px;
+  object-fit:cover;
+  display:block;
+  transition:transform 0.5s;
+}
+.gallery:hover .gallery-img{
+  transform:scale(1.05);
+}
+.gallery h3{
+  padding:15px;
+  text-align:center;
+  color:var(--blue);
+  font-size:16px;
+  margin:0;
+  font-weight:600;
+}
+
+/* ===== REGISTRATION ===== */
+#register {
+  background: linear-gradient(135deg, var(--blue) 0%, #0a3d6d 100%);
+  color: #fff;
+  padding: 60px 20px;
+}
+
+.register-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  align-items: flex-start;
+}
+
+.register-content {
+  flex: 1;
+  min-width: 300px;
+  color: #fff;
+}
+
+.register-content h2 {
+  color: var(--yellow);
+  font-size: 36px;
+  margin-bottom: 20px;
+}
+
+.register-content p {
+  font-size: 18px;
+  line-height: 1.8;
+  margin-bottom: 25px;
+  max-width: 600px;
+}
+
+.features-list {
+  list-style: none;
+  margin-top: 30px;
+}
+
+.features-list li {
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  font-size: 16px;
+}
+
+.features-list i {
+  color: var(--yellow);
+  margin-right: 12px;
+  font-size: 18px;
+}
+
+.register-form-container {
+  background: #fff;
+  padding: 35px;
+  border-radius: 12px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+  min-width: 350px;
+  max-width: 450px;
+  width: 100%;
+}
+
+.register-form-container h3 {
+  color: var(--blue);
+  text-align: center;
+  margin-bottom: 25px;
+  font-size: 26px;
+  padding-bottom: 15px;
+  border-bottom: 2px solid var(--yellow-light);
+}
+
+.simple-form {
+  width: 100%;
+}
+
+.form-group {
+  margin-bottom: 22px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  color: #555;
+  font-weight: 500;
+  font-size: 15px;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 14px 15px;
+  border: 2px solid #ddd;
+  border-radius: 6px;
+  font-size: 16px;
+  transition: all 0.3s;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: var(--blue);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(0, 40, 100, 0.1);
+}
+
+.simple-submit-btn {
+  background: var(--green);
+  color: #fff;
+  border: none;
+  padding: 16px 20px;
+  font-size: 18px;
+  font-weight: bold;
+  border-radius: 6px;
+  cursor: pointer;
+  width: 100%;
+  transition: all 0.3s;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 10px;
+}
+
+.simple-submit-btn:hover {
+  background: #1b5e20;
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* ===== FOOTER ===== */
+footer{
+  background:var(--dark);
+  color:#fff;
+  padding:50px 20px 30px;
+}
+.footer-content{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(250px, 1fr));
+  gap:40px;
+  max-width:1200px;
+  margin:0 auto 40px;
+}
+.footer-section h3{
+  color:var(--yellow);
+  margin-bottom:20px;
+  font-size:20px;
+}
+.footer-section p{
+  margin-bottom:10px;
+  color:#ccc;
+}
+.footer-section a{
+  color:#ccc;
+  text-decoration:none;
+  display:block;
+  margin-bottom:8px;
+  transition:color 0.3s;
+}
+.footer-section a:hover{color:var(--yellow)}
+.social-icons{
+  display:flex;
+  gap:15px;
+  margin-top:15px;
+}
+.social-icons a{
+  background:var(--blue-light);
+  color:#fff;
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:all 0.3s;
+}
+.social-icons a:hover{
+  background:var(--yellow);
+  color:var(--blue);
+  transform:translateY(-3px);
+}
+.copyright{
+  text-align:center;
+  padding-top:20px;
+  border-top:1px solid #444;
+  color:#aaa;
+  font-size:14px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width:1200px){
+  .gallery-grid{
+    grid-template-columns:repeat(3, 1fr);
+  }
+}
+@media (max-width:992px){
+  .gallery-grid{
+    grid-template-columns:repeat(2, 1fr);
+  }
+}
+@media (max-width:768px){
+  nav{flex-wrap:wrap}
+  .nav-left{margin-bottom:10px}
+  .nav-right{width:100%}
+  .nav-right li{flex:1;text-align:center}
+  .nav-right a{padding:15px 10px;font-size:14px}
+  .video-overlay h2{font-size:28px}
+  .slider{height:250px}
+  section{padding:40px 20px}
+  .card-grid{grid-template-columns:1fr}
+  .gallery-grid{grid-template-columns:1fr}
+  .register-container{flex-direction:column}
+  .register-content, .register-form-container{max-width:100%}
+  .register-content h2{font-size:30px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="top-bar">
+    <span style="text-align:right;">Autonomous | Affiliated to Anna University</span>
+  </div>
+</div>
+
+<header>
+  <img src="logo.png" alt="College Logo">
+  <div class="header-text">
+    <h1>Easwari Engineering College</h1>
+    <p>Excellence in Education, Research & Innovation</p>
+  </div>
+  <a href="#register" class="header-enquire-btn">Enquire</a>
+</header>
+
+<nav>
+  <div class="nav-left">TNEA CODE : 1304</div>
+  <div class="nav-marquee">
+    <marquee>Admissions Open 2026 | Placement Training Ongoing | Excellence in Engineering Education</marquee>
+  </div>
+  <ul class="nav-right">
+    <li><a href="#home"><i class="fas fa-home"></i> Home</a></li>
+    <li><a href="#about"><i class="fas fa-info-circle"></i> About</a>
+      <ul class="dropdown">
+        <li><a href="#about">About College</a></li>
+        <li><a href="#about">Vision & Mission</a></li>
+      </ul>
+    </li>
+    <li><a href="#departments"><i class="fas fa-building"></i> Departments</a>
+      <ul class="dropdown">
+        <li><a href="#departments">All Departments</a></li>
+        <li><a href="#cse">CSE</a></li>
+        <li><a href="#it">IT</a></li>
+        <li><a href="#ai-ds">AI & DS</a></li>
+        <li><a href="#ece">ECE</a></li>
+        <li><a href="#eee">EEE</a></li>
+        <li><a href="#mech">MECH</a></li>
+		<li><a href="cyber"><CYBER></a></li>
+      </ul>
+    </li>
+    <li><a href="#events"><i class="fas fa-calendar-alt"></i> Events</a></li>
+    <li><a href="#gallery"><i class="fas fa-images"></i> Gallery</a></li>
+    <li><a href="#register"><i class="fas fa-edit"></i> Register</a></li>
+    <li><a href="#contact"><i class="fas fa-address-book"></i> Contact</a></li>
+  </ul>
+</nav>
+
+<div class="video-section" id="home">
+  <video autoplay muted loop playsinline>
+    <source src="video.mp4.mp4" type="video/mp4">
+  </video>
+  <div class="video-overlay">
+    <h2>Shape Your Future With Us</h2>
+    <p>Join Easwari Engineering College for a transformative educational journey with world-class faculty, modern infrastructure, and excellent placement opportunities.</p>
+    <a href="#register" class="apply-btn">Apply Now for 2026</a>
+  </div>
+</div>
+
+<div class="hero-marquee">
+  <marquee><i class="fas fa-star"></i> Empowering Engineers for Tomorrow • Innovation • Excellence • Integrity • 100+ Recruiters • 95% Placement Record</marquee>
+</div>
+
+<div class="slider">
+  <img src="img1.jpg" alt="Campus View">
+  <img src="img2.jpg" alt="Library">
+  <img src="img3.jpg" alt="Lab Facilities">
+  <img src="img4.jpg" alt="Student Activity">
+</div>
+
+<section id="about">
+  <div class="section-title">
+    <h2>About the College</h2>
+  </div>
+  <div class="about-content">
+    <p>Established in 1996, Easwari Engineering College is a premier institution under the SRM Group, located in Ramapuram, Chennai. The college is committed to academic excellence, research, innovation, and holistic student development with strong industry connect.</p>
+    <p>Our campus spans over 25 acres with state-of-the-art infrastructure including modern classrooms, well-equipped laboratories, a central library with digital resources, sports facilities, and hostels. We have a dedicated placement cell that has achieved consistent placement records with top companies.</p>
+    <p>The college offers UG and PG programs in Engineering & Technology, all approved by AICTE and affiliated to Anna University. Our faculty comprises experienced professionals and researchers dedicated to mentoring students.</p>
+  </div>
+</section>
+
+<section id="departments">
+  <div class="section-title">
+    <h2>Our Departments</h2>
+  </div>
+  <div class="card-grid">
+    <div class="card" id="cse">
+      <h3>Computer Science & Engineering</h3>
+      <p>Core computing, programming, and software systems with industry-aligned curriculum.</p>
+      <div class="card-details">
+        <p>Focuses on AI, data structures, full-stack development, cloud computing, IoT, and strong placement preparation. Offers specialized labs and industry certifications.</p>
+      </div>
+      <button class="know-more-btn" onclick="toggleDetails(this)">Know More</button>
+    </div>
+    
+    <div class="card" id="it">
+      <h3>Information Technology</h3>
+      <p>Enterprise IT and web technologies for digital transformation.</p>
+      <div class="card-details">
+        <p>Covers networking, databases, cloud platforms, cybersecurity, and enterprise software solutions. Emphasis on practical skills and project-based learning.</p>
+      </div>
+      <button class="know-more-btn" onclick="toggleDetails(this)">Know More</button>
+    </div>
+    
+    <div class="card" id="ai-ds">
+      <h3>AI & Data Science</h3>
+      <p>Intelligent systems and analytics for the modern world.</p>
+      <div class="card-details">
+        <p>Machine learning, deep learning, big data analytics with real-world datasets. Includes NLP, computer vision, and business intelligence applications.</p>
+      </div>
+      <button class="know-more-btn" onclick="toggleDetails(this)">Know More</button>
+    </div>
+    
+    <div class="card" id="ece">
+      <h3>Electronics & Communication Engineering</h3>
+      <p>Electronics, communication systems, and signal processing.</p>
+      <div class="card-details">
+        <p>Covers VLSI design, embedded systems, wireless communication, and digital signal processing. Hands-on training with modern lab equipment.</p>
+      </div>
+      <button class="know-more-btn" onclick="toggleDetails(this)">Know More</button>
+    </div>
+    
+    <div class="card" id="eee">
+      <h3>Electrical & Electronics Engineering</h3>
+      <p>Power systems, electrical machines, and control systems.</p>
+      <div class="card-details">
+        <p>Focuses on renewable energy, power electronics, smart grids, and automation. Industry collaborations for practical exposure.</p>
+      </div>
+      <button class="know-more-btn" onclick="toggleDetails(this)">Know More</button>
+    </div>
+    
+    <div class="card" id="mech">
+      <h3>Mechanical Engineering</h3>
+      <p>Design, manufacturing, and thermal engineering systems.</p>
+      <div class="card-details">
+        <p>Covers CAD/CAM, robotics, automobile engineering, and advanced manufacturing. State-of-the-art workshops and testing facilities.</p>
+      </div>
+      <button class="know-more-btn" onclick="toggleDetails(this)">Know More</button>
+    </div>
+	<div class="card" id="cyber">
+      <h3>Computer Science and Engineering(Cyber Security)</h3>
+      <p>Focuses on Computing, Technologies, Security, Cyber treaths and remedies.</p>
+      <div class="card-details">
+        <p>Cybersecurity is the practice of protecting computer systems, networks, programs and data from digital attacks, confidentiality, integrity</p>
+      </div>
+      <button class="know-more-btn" onclick="toggleDetails(this)">Know More</button>
+    </div>
+	<div class="card" id="civil">
+      <h3>Civil Engineering</h3>
+      <p>Focused on designing,constructing,and maintaining the physical and naturally built environment</p>
+      <div class="card-details">
+        <p>It is the backbone of civilization, creating the essential infrastructure that supports daily life,from clean water and sanitation to efficient transportation</p>
+      </div>
+      <button class="know-more-btn" onclick="toggleDetails(this)">Know More</button>
+    </div>
+  </div>
+</section>
+
+<section id="events">
+  <div class="section-title">
+    <h2>Campus Events & Symposiums</h2>
+  </div>
+  <div class="card-grid">
+    <div class="card event-card">
+      <img src="image.png" class="event-img" alt="KRATOS">
+      <div class="event-details">
+        <h3>KRATOS</h3>
+        <p>CSE National Symposium featuring workshops, coding competitions, and tech talks.</p>
+      </div>
+    </div>
+    
+    <div class="card event-card">
+      <img src="datr.png" class="event-img" alt="DATRONIX">
+      <div class="event-details">
+        <h3>DATRONIX</h3>
+        <p>AI & DS Technical Fest showcasing ML models and data analytics projects.</p>
+      </div>
+    </div>
+    
+    <div class="card event-card">
+      <img src="quin.png" class="event-img" alt="QUINTESSENCE">
+      <div class="event-details">
+        <h3>QUINTESSENCE</h3>
+        <p>ECE Technical Event with circuit designing and electronics competitions.</p>
+      </div>
+    </div>
+    
+    <div class="card event-card">
+      <img src="pinn.png" class="event-img" alt="PINNACLE">
+      <div class="event-details">
+        <h3>PINNACLE</h3>
+        <p>IT Technical Event focusing on networking and web development challenges.</p>
+      </div>
+    </div>
+    
+    <div class="card event-card">
+      <img src="ast.png" class="event-img" alt="ASTHIVAARA KENSHIN">
+      <div class="event-details">
+        <h3>ASTHIVAARA KENSHIN</h3>
+        <p>Civil National Symposium featuring structural design and sustainability projects.</p>
+      </div>
+    </div>
+    
+    <div class="card event-card">
+      <img src="kone.png" class="event-img" alt="KONE ELEVATE">
+      <div class="event-details">
+        <h3>KONE ELEVATE</h3>
+        <p>National Level Hackathon with industry mentors and exciting prizes.</p>
+      </div>
+    </div>
+    
+    <div class="card event-card">
+      <img src="eec1.jpg" class="event-img" alt="Non-Tech Event">
+      <div class="event-details">
+        <h3>CAMPUS NON TECH EVENT</h3>
+        <p>Music, dance, DJ, and rhythm events celebrating student creativity.</p>
+      </div>
+    </div>
+    
+    <div class="card event-card">
+      <img src="eec2.jpg" class="event-img" alt="Traditional Fest">
+      <div class="event-details">
+        <h3>TRADITIONAL FEST</h3>
+        <p>An event where tradition speaks louder than voices with cultural performances.</p>
+      </div>
+    </div>
+    
+    <div class="card event-card">
+      <img src="eec3.jpg" class="event-img" alt="ONAM">
+      <div class="event-details">
+        <h3>ONAM CELEBRATION</h3>
+        <p>Traditional Fest celebrating Kerala's harvest festival with pookalam and sadya.</p>
+      </div>
+    </div>
+    
+    <div class="card event-card">
+      <img src="eec4.jpg" class="event-img" alt="PONGAL">
+      <div class="event-details">
+        <h3>PONGAL CELEBRATION</h3>
+        <p>Tamil harvest festival celebration with traditional games and kolam.</p>
+      </div>
+    </div>
+    
+    <div class="card event-card">
+      <img src="eec5.jpg" class="event-img" alt="Plantation">
+      <div class="event-details">
+        <h3>PLANTATION OF TREE SAPLINGS</h3>
+        <p>Student Chapter Event by Civil Department promoting environmental awareness.</p>
+      </div>
+    </div>
+    
+    <div class="card event-card">
+      <img src="eec6.jpg" class="event-img" alt="UTSAV">
+      <div class="event-details">
+        <h3>UTSAV</h3>
+        <p>Celebrity walk-ins, DJ, music, dance, and enjoyment - the biggest college fest.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="section-title">
+    <h2>Campus Gallery</h2>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery">
+      <img class="gallery-img" src="img1.jpg" alt="Main Entrance">
+      <h3>College Main Entrance Gate</h3>
+    </div>
+    
+    <div class="gallery">
+      <img class="gallery-img" src="img3.jpg" alt="Campus Walkway">
+      <h3>Campus Walkway</h3>
+    </div>
+    
+    <div class="gallery">
+      <img class="gallery-img" src="img5.jpg" alt="Admin Block">
+      <h3>Admin Block</h3>
+    </div>
+    
+    <div class="gallery">
+      <img class="gallery-img" src="img6.jpg" alt="Cafeteria">
+      <h3>Cafeteria</h3>
+    </div>
+    
+    <div class="gallery">
+      <img class="gallery-img" src="audit.png" alt="Auditorium">
+      <h3>College Auditorium</h3>
+    </div>
+    
+    <div class="gallery">
+      <img class="gallery-img" src="img7.jpg" alt="Main Block">
+      <h3>Main Block</h3>
+    </div>
+    
+    <div class="gallery">
+      <img class="gallery-img" src="img2.jpg" alt="Infrastructure">
+      <h3>College Infrastructure</h3>
+    </div>
+    
+    <div class="gallery">
+      <img class="gallery-img" src="img4.jpg" alt="Parking">
+      <h3>Parking Area</h3>
+    </div>
+  </div>
+</section>
+
+<section id="register">
+  <div class="register-container">
+    <div class="register-content">
+      <h2>Join Our Community</h2>
+      <p>Embark on a journey of excellence with Easwari Engineering College. Register now for admissions 2026 and become part of a legacy that combines academic rigor with practical innovation.</p>
+      
+      <ul class="features-list">
+        <li><i class="fas fa-check-circle"></i> Industry-Aligned Curriculum</li>
+        <li><i class="fas fa-check-circle"></i> 95% Placement Record</li>
+        <li><i class="fas fa-check-circle"></i> State-of-the-Art Labs & Infrastructure</li>
+        <li><i class="fas fa-check-circle"></i> Experienced Faculty & Research Opportunities</li>
+        <li><i class="fas fa-check-circle"></i> Vibrant Campus Life & Sports Facilities</li>
+        <li><i class="fas fa-check-circle"></i> Strong Industry Partnerships</li>
+      </ul>
+    </div>
+    
+    <div class="register-form-container">
+      <h3>Registration 2026</h3>
+      <form class="simple-form">
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" placeholder="Enter your full name" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" placeholder="Enter your email" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="mobile">Mobile Number</label>
+          <input type="tel" id="mobile" placeholder="Enter your mobile number" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="department">Preferred Department</label>
+          <select id="department" required>
+            <option value="">Select Department</option>
+            <option value="cse">Computer Science & Engineering</option>
+            <option value="it">Information Technology</option>
+            <option value="aids">AI & Data Science</option>
+            <option value="ece">Electronics & Communication</option>
+            <option value="eee">Electrical & Electronics</option>
+            <option value="mech">Mechanical Engineering</option>
+          </select>
+        </div>
+        
+        <button type="submit" class="simple-submit-btn">Apply Now</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="footer-content">
+    <div class="footer-section">
+      <h3>About EEC</h3>
+      <p>Easwari Engineering College is committed to excellence in education, research, and innovation, producing globally competent engineers.</p>
+      <div class="social-icons">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="https://www.instagram.com/srmeaswari?igsh=dmJkb3Z5Y2sxOW42"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.linkedin.com/school/easwari-engineering-college-srm-group-/"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+    
+    <div class="footer-section">
+      <h3>Quick Links</h3>
+      <a href="#about">About College</a>
+      <a href="#departments">Departments</a>
+      <a href="#events">Events</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#register">Admissions</a>
+    </div>
+    
+    <div class="footer-section">
+      <h3>Contact Info</h3>
+      <p><i class="fas fa-map-marker-alt"></i> Ramapuram, Chennai - 600 089</p>
+      <p><i class="fas fa-phone"></i> +91 99405 23740</p>
+      <p><i class="fas fa-envelope"></i> srmrmp.eec@gmail.com</p>
+      <p><i class="fas fa-globe"></i> www.eec.srmrmp.edu.in</p>
+    </div>
+    
+    <div class="footer-section">
+      <h3>Campus Facilities</h3>
+      <a href="#gallery">Library</a>
+      <a href="#gallery">Laboratories</a>
+      <a href="#gallery">Hostel</a>
+      <a href="#gallery">Sports Complex</a>
+      <a href="#gallery">Auditorium</a>
+    </div>
+  </div>
+  
+  <div class="copyright">
+    <p>&copy; 2025 Easwari Engineering College. All Rights Reserved.</p>
+  </div>
+</footer>
+
+<script>
+function toggleDetails(button) {
+  const card = button.parentElement;
+  const details = card.querySelector('.card-details');
+  
+  if (details.classList.contains('show')) {
+    details.classList.remove('show');
+    button.classList.remove('hidden');
+    button.textContent = 'Know More';
+  } else {
+    details.classList.add('show');
+    button.classList.add('hidden');
+  }
+}
+</script>
+
+</body>
+</html>
